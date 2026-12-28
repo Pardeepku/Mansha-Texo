@@ -7,27 +7,26 @@
     box-sizing: border-box;
   }
 
-  html,
-  body {
+  html {
     width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    position: relative;
+    height: auto;
+    min-height: 100%;
+    overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
+
   body {
-    overscroll-behavior-y: none;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   #root {
     width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    position: relative;
+    min-height: 100vh;
   }
 }
 

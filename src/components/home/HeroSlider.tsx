@@ -10,7 +10,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate }) => {
   const { heroSlides } = useStore();
   const activeSlides = heroSlides.filter((s) => s.isActive);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (activeSlides.length <= 1) return;
@@ -33,30 +33,32 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate }) => {
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.touches[0].clientX);
+    setTouchStart({ x: e.touches[0].clientX, y: e.touches[0].clientY });
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX - touchEndX;
-    if (diff > 45) {
-      handleNext();
-    } else if (diff < -45) {
-      handlePrev();
+    if (touchStart === null) return;
+    const diffX = touchStart.x - e.changedTouches[0].clientX;
+    const diffY = touchStart.y - e.changedTouches[0].clientY;
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+      if (diffX > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
     }
-    setTouchStartX(null);
+    setTouchStart(null);
   };
 
   return (
     <section
-      className="relative w-full max-w-full overflow-hidden bg-[#18231C]"
+      className="relative w-full max-w-full overflow-x-clip bg-[#18231C] touch-pan-y"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className="relative min-h-[380px] sm:min-h-[500px] lg:min-h-[580px] flex items-center">
         {/* Background Image with Dark Vignette Gradient */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src={slide.image}
             alt={slide.title}

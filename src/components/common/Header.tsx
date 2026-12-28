@@ -94,6 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md transition-shadow duration-300">
       {/* Top Announcement Bar (Shown on desktop & home screen) */}
       <div className={isHome ? 'block' : 'hidden lg:block'}>
@@ -417,8 +418,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           </ul>
         </div>
       </nav>
+    </header>
 
-      {/* Mobile Drawer Menu (Sidebar) */}
+      {/* Mobile Drawer Menu (Sidebar) - rendered outside header so backdrop-blur doesn't clip fixed inset-0 */}
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           {/* Backdrop */}
@@ -428,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           />
 
           {/* Content panel */}
-          <div className="relative w-4/5 max-w-sm bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto z-10 animate-slideRight">
+          <div className="relative w-4/5 max-w-sm bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain z-10 animate-slideRight">
             <div>
               {/* Drawer User Card */}
               <div className="p-4 bg-gradient-to-r from-[#18241F] to-[#257335] text-white flex items-center justify-between">
@@ -556,6 +558,6 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };
